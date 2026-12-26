@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QR Code 產生器</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+       background:linear-gradient(160deg,#1d2026,#2b3550);color:#eee;padding:20px;
+       display:flex;flex-direction:column;align-items:center;gap:16px}
+  a.back{align-self:flex-start;color:#9fb4d8;text-decoration:none;font-size:14px}
+  h1{font-size:24px;margin:0}
+  .panel{width:min(560px,94vw);background:#262b35;border:1px solid #3d4454;border-radius:14px;padding:18px;
+         display:flex;flex-direction:column;gap:12px}
+  .tabs{display:flex;gap:6px}
+  button{background:#3a3f4a;color:#eee;border:1px solid #555c6b;border-radius:8px;padding:9px 14px;cursor:pointer;font-size:15px}
+  button:hover{background:#484f5e}
+  button.active{background:#2563eb;border-color:#2563eb}
+  button.primary{background:#16a34a;border-color:#16a34a;font-weight:700}
+  textarea,input[type=text],input[type=password],select{
+    width:100%;background:#11141a;color:#eee;border:1px solid #555c6b;border-radius:8px;
+    padding:10px;font-size:16px;font-family:inherit}
+  textarea{min-height:84px;resize:vertical}
+  label{font-size:13px;color:#aab4c8;display:flex;flex-direction:column;gap:5px}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:120px}
+  input[type=color]{width:100%;height:40px;border:none;background:none;padding:0;cursor:pointer}
+  #qrWrap{background:#fff;border-radius:12px;padding:16px;line-height:0}
+  #qrWrap canvas{max-width:100%;height:auto}
+  #hint{font-size:13px;color:#aab4c8;text-align:center;min-height:18px}
+</style>
+</head>
+<body>
+  <a class="back" href="./">← 返回主頁</a>
+  <h1>🔳 QR Code 產生器</h1>
+
+  <div class="panel">
+    <div class="tabs">
+      <button data-type="text" class="tab active">連結／文字</button>
+      <button data-type="wifi" class="tab">Wi-Fi</button>
+      <button data-type="tel" class="tab">電話</button>
+      <button data-type="email" class="tab">電郵</button>
+    </div>
+
+    <div id="field-text">
+      <textarea id="inputText" placeholder="輸入連結或文字，例如 https://example.com"></textarea>
+    </div>
+    <div id="field-wifi" hidden>
+      <label>Wi-Fi 名稱 (SSID)<input type="text" id="wifiSsid"></label>
+      <label style="margin-top:10px">密碼<input type="text" id="wifiPass"></label>
+      <label style="margin-top:10px">加密方式
+        <select id="wifiEnc"><option value="WPA">WPA/WPA2</option><option value="WEP">WEP</option><option value="nopass">冇密碼</option></select>
+      </label>
+    </div>
+    <div id="field-tel" hidden>
+      <label>電話號碼<input type="text" id="telNum" placeholder="+852 1234 5678"></label>
+    </div>
+    <div id="field-email" hidden>
+      <label>電郵地址<input type="text" id="emailAddr" placeholder="name@example.com"></label>
+      <label style="margin-top:10px">主旨（可選）<input type="text" id="emailSubject"></label>
+    </div>
+
+    <div class="row">
+      <label>大小
+        <select id="size"><option value="256">256 px</option><option value="512" selected>512 px</option><option value="1024">1024 px</option></select>
+      </label>
+      <label>顏色<input type="color" id="color" value="#000000"></label>
+      <label>容錯率
+        <select id="ecc"><option value="L">低</option><option value="M" selected>中</option><option value="Q">高</option><option value="H">最高</option></select>
+      </label>
+    </div>
+  </div>
+
+  <div id="qrWrap"><canvas id="qr" width="512" height="512"></canvas></div>
+  <div id="hint">輸入內容就會即時產生 QR code</div>
+  <div class="row" style="width:min(560px,94vw)">
+    <button id="downloadBtn" class="primary">⬇ 下載 PNG</button>
+    <button id="copyBtn">📋 複製圖片</button>
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+let type = 'text';
+
+function content(){
+  if(type==='wifi'){
+    const ssid = $('wifiSsid').value.trim();
+    if(!ssid) return '';
+    const esc = s => s.replace(/([\\;,":])/g, '\\$1');
+    const enc = $('wifiEnc').value;
+    return `WIFI:T:${enc};S:${esc(ssid)};` +
+      (enc==='nopass' ? '' : `P:${esc($('wifiPass').value)};`) + ';';
+  }
+  if(type==='tel'){
+    const n = $('telNum').value.trim().replace(/\s/g,'');
+    return n ? 'tel:' + n : '';
+  }
+  if(type==='email'){
+    const a = $('emailAddr').value.trim();
+    if(!a) return '';
+    const sub = $('emailSubject').value.trim();
+    return 'mailto:' + a + (sub ? '?subject=' + encodeURIComponent(sub) : '');
+  }
+  return $('inputText').value.trim();
+}
+
+async function generate(){
+  const text = content();
+  const cv = $('qr');
+  if(!text){
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0,0,cv.width,cv.height);
+    ctx.fillStyle = '#999'; ctx.font = '20px sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText('QR code 會顯示喺呢度', cv.width/2, cv.height/2);
+    $('hint').textContent = '輸入內容就會即時產生 QR code';
+    return;
+  }
+  try{
+    await QRCode.toCanvas(cv, text, {
+      width: +$('size').value, margin: 2,
+      errorCorrectionLevel: $('ecc').value,
+      color: {dark: $('color').value, light: '#ffffff'}
+    });
+    $('hint').textContent = '用手機相機掃描測試，或者下載 PNG';
+  }catch(e){
+    $('hint').textContent = '內容太長，整唔到 QR code，請縮短內容';
+  }
+}
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  type = b.dataset.type;
+  document.querySelectorAll('.tab').forEach(x => x.classList.toggle('active', x===b));
+  ['text','wifi','tel','email'].forEach(t => $('field-'+t).hidden = t!==type);
+  generate();
+});
+document.querySelectorAll('textarea,input,select').forEach(el =>
+  el.addEventListener('input', generate));
+
+$('downloadBtn').onclick = () => {
+  if(!content()){ alert('請先輸入內容'); return; }
+  const a = document.createElement('a');
+  a.href = $('qr').toDataURL('image/png');
+  a.download = 'qrcode.png';
+  a.click();
+};
+$('copyBtn').onclick = async () => {
+  if(!content()){ alert('請先輸入內容'); return; }
+  try{
+    const blob = await new Promise(r => $('qr').toBlob(r, 'image/png'));
+    await navigator.clipboard.write([new ClipboardItem({'image/png': blob})]);
+    $('hint').textContent = '已複製圖片，可以貼上';
+  }catch(e){
+    $('hint').textContent = '呢個瀏覽器唔支援複製圖片，請用下載';
+  }
+};
+generate();
+</script>
+</body>
+</html>
