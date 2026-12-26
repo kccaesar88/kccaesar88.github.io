@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kccaesar88 工具</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
+       background:linear-gradient(160deg,#1d2026,#2b3550);color:#eee;
+       display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+  h1{font-size:28px;margin:0 0 8px}
+  p{color:#aab4c8;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;width:min(560px,100%)}
+  a.card{display:block;background:#262b35;border:1px solid #3d4454;border-radius:14px;
+         padding:26px 20px;text-decoration:none;color:#eee;text-align:center;transition:.15s}
+  a.card:hover{background:#303747;transform:translateY(-2px);border-color:#2563eb}
+  .icon{font-size:44px;line-height:1.2}
+  .name{font-size:19px;font-weight:700;margin:8px 0 4px}
+  .desc{font-size:13px;color:#aab4c8;line-height:1.6}
+</style>
+</head>
+<body>
+  <h1>🛠️ 我的工具</h1>
+  <p>撳下面開啟</p>
+  <div class="grid">
+    <a class="card" href="pdf-editor/">
+      <div class="icon">📄</div>
+      <div class="name">PDF Editor</div>
+      <div class="desc">加文字、繪畫、合併、刪頁、旋轉、加頁碼</div>
+    </a>
+    <a class="card" href="lucky/lucky.html">
+      <div class="icon">🎡</div>
+      <div class="name">Lucky Wheel</div>
+      <div class="desc">幸運輪盤抽籤</div>
+    </a>
+    <a class="card" href="countdown.html">
+      <div class="icon">⏱️</div>
+      <div class="name">Countdown Timer</div>
+      <div class="desc">倒數計時器，完結響鬧</div>
+    </a>
+  </div>
+</body>
+</html>
