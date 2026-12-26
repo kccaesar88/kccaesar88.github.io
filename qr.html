@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QR Code 產生器</title>
-<script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.3/build/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;
@@ -45,7 +45,7 @@
     </div>
 
     <div id="field-text">
-      <textarea id="inputText" placeholder="輸入連結或文字，例如 https://example.com"></textarea>
+      <textarea id="inputText" placeholder="輸入連結或文字，例如 https://example.com">https://kccaesar88.github.io/</textarea>
     </div>
     <div id="field-wifi" hidden>
       <label>Wi-Fi 名稱 (SSID)<input type="text" id="wifiSsid"></label>
@@ -119,11 +119,21 @@ async function generate(){
     return;
   }
   try{
-    await QRCode.toCanvas(cv, text, {
-      width: +$('size').value, margin: 2,
-      errorCorrectionLevel: $('ecc').value,
-      color: {dark: $('color').value, light: '#ffffff'}
-    });
+    const qr = qrcode(0, $('ecc').value);
+    qr.addData(text);
+    qr.make();
+    const count = qr.getModuleCount();
+    const size = +$('size').value;
+    const margin = 2;
+    const cell = size / (count + margin*2);
+    cv.width = size; cv.height = size;
+    const ctx = cv.getContext('2d');
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0,0,size,size);
+    ctx.fillStyle = $('color').value;
+    for(let r=0;r<count;r++)
+      for(let c=0;c<count;c++)
+        if(qr.isDark(r,c))
+          ctx.fillRect((c+margin)*cell, (r+margin)*cell, Math.ceil(cell), Math.ceil(cell));
     $('hint').textContent = '用手機相機掃描測試，或者下載 PNG';
   }catch(e){
     $('hint').textContent = '內容太長，整唔到 QR code，請縮短內容';
