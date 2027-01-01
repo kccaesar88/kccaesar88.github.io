@@ -77,10 +77,7 @@ function buildAmapUrls(place, mode) {
     "&dev=1" +
     `&t=${travel.t}`;
   const nativeUrl = "amapuri://route/plan/?" + routeQuery;
-  const androidUrl =
-    "intent://route/plan/?" +
-    routeQuery +
-    "#Intent;scheme=androidamap;package=com.autonavi.minimap;action=android.intent.action.VIEW;category=android.intent.category.DEFAULT;end";
+  const androidUrl = "androidamap://route/plan/?" + routeQuery;
   const iosUrl = "iosamap://path?" + routeQuery;
   const webUrl =
     "https://uri.amap.com/navigation" +
