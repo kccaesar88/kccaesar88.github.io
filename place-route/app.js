@@ -69,13 +69,19 @@ function buildAmapUrls(place, mode) {
   const lng = formatCoord(place.lng);
   const travel = amapMode(mode);
   const dname = `${lat},${lng}`;
-  const nativeUrl =
-    "amapuri://route/plan/?sourceApplication=hk.placeroute.app" +
+  const routeQuery =
+    "sourceApplication=hk.placeroute.app" +
     `&dlat=${encodeURIComponent(lat)}` +
     `&dlon=${encodeURIComponent(lng)}` +
     `&dname=${encodeURIComponent(dname)}` +
     "&dev=1" +
     `&t=${travel.t}`;
+  const nativeUrl = "amapuri://route/plan/?" + routeQuery;
+  const androidUrl =
+    "intent://route/plan/?" +
+    routeQuery +
+    "#Intent;scheme=androidamap;package=com.autonavi.minimap;action=android.intent.action.VIEW;category=android.intent.category.DEFAULT;end";
+  const iosUrl = "iosamap://path?" + routeQuery;
   const webUrl =
     "https://uri.amap.com/navigation" +
     `?to=${lng},${lat}` +
@@ -83,7 +89,15 @@ function buildAmapUrls(place, mode) {
     "&coordinate=wgs84" +
     "&callnative=1" +
     "&src=hk.placeroute.app";
-  return { nativeUrl, webUrl, lat, lng };
+  return { nativeUrl, androidUrl, iosUrl, webUrl, lat, lng };
+}
+
+
+function appLaunchUrl(urls) {
+  const ua = navigator.userAgent || "";
+  if (/Android/i.test(ua)) return urls.androidUrl;
+  if (/iPhone|iPad|iPod/i.test(ua)) return urls.iosUrl;
+  return urls.webUrl;
 }
 
 function updateAmapLink() {
@@ -92,7 +106,7 @@ function updateAmapLink() {
     return;
   }
   const urls = buildAmapUrls(state.current, state.mode);
-  amapLink.href = urls.webUrl;
+  amapLink.href = appLaunchUrl(urls);
   amapLink.dataset.native = urls.nativeUrl;
   amapLink.dataset.lat = urls.lat;
   amapLink.dataset.lng = urls.lng;
@@ -378,19 +392,7 @@ function openAmap(event) {
     return;
   }
   const urls = buildAmapUrls(state.current, state.mode);
-  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-  if (!mobile) {
-    return;
-  }
-
-  event.preventDefault();
-  const started = Date.now();
-  window.location.href = urls.nativeUrl;
-  window.setTimeout(() => {
-    if (!document.hidden && Date.now() - started < 2500) {
-      window.location.href = urls.webUrl;
-    }
-  }, 1200);
+  amapLink.href = appLaunchUrl(urls);
 }
 
 voiceBtn.addEventListener("click", startVoice);
