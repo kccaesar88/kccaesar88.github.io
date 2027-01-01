@@ -1,0 +1,269 @@
+:root {
+  --bg: #f6f3ee;
+  --ink: #1c1c1c;
+  --muted: #5f6360;
+  --green: #0d6b45;
+  --green-dark: #0a5637;
+  --card: #ffffff;
+  --line: #d9d3c8;
+  --shadow: 0 1px 2px rgba(40, 32, 20, 0.06);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "PingFang HK", "Noto Sans HK", "Noto Sans CJK TC", "Microsoft JhengHei", sans-serif;
+}
+
+body {
+  padding: 20px 16px 40px;
+}
+
+.app {
+  width: min(100%, 440px);
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 8px 0 12px;
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+h2 {
+  margin: 22px 0 12px;
+  font-size: 1.15rem;
+  line-height: 1.4;
+  font-weight: 750;
+}
+
+.lead,
+.note,
+.status,
+.source {
+  color: #3d433f;
+  line-height: 1.55;
+}
+
+.lead {
+  margin: 0 0 22px;
+  font-size: 1.05rem;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.place-input {
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.45rem;
+  box-shadow: var(--shadow);
+}
+
+.place-input:focus {
+  outline: 3px solid rgba(13, 107, 69, 0.25);
+  border-color: var(--green);
+}
+
+.button-row,
+.mode-row,
+.search-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.btn,
+.mode-btn,
+.back-btn,
+.candidate,
+.alternative {
+  font: inherit;
+  cursor: pointer;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  text-decoration: none;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.btn-primary {
+  flex: 1;
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-primary:active {
+  background: var(--green-dark);
+}
+
+.btn-search {
+  flex: 1.4;
+}
+
+.btn-clear {
+  flex: 0.8;
+  background: #fff;
+  color: #4d554f;
+  border-color: var(--line);
+}
+
+.status {
+  margin: 16px 0 0;
+  white-space: pre-line;
+}
+
+.note {
+  margin: 22px 0 0;
+  font-size: 0.98rem;
+}
+
+.handwriting-panel {
+  margin-top: 18px;
+}
+
+.candidates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 52px;
+  margin-bottom: 10px;
+}
+
+.candidate {
+  flex: 0 0 auto;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 1.4rem;
+}
+
+.handwriting-pad {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  touch-action: none;
+  box-shadow: var(--shadow);
+}
+
+.back-btn {
+  margin: 0 0 8px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.result-card {
+  padding: 18px 16px 8px;
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.place-name {
+  margin: 0 0 10px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.meta-label {
+  margin: 10px 0 2px;
+  color: var(--muted);
+}
+
+.result-address,
+.coord {
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1.3;
+  font-weight: 800;
+}
+
+.source {
+  margin: 14px 0 0;
+}
+
+.result-card .note {
+  margin-top: 12px;
+}
+
+.alternatives {
+  display: grid;
+  gap: 10px;
+}
+
+.alternative {
+  width: 100%;
+  padding: 14px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: #e4e1db;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.mode-btn {
+  flex: 1;
+  min-height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--green);
+  font-weight: 750;
+}
+
+.mode-btn.is-active {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
+.amap-btn {
+  width: 100%;
+  margin-top: 14px;
+}
+
+button:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.65;
+  cursor: wait;
+}
