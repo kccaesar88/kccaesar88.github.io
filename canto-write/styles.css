@@ -1,0 +1,242 @@
+:root {
+  --paper: #f6f1e8;
+  --ink: #1b3a4b;
+  --muted: #6b6258;
+  --accent: #0f5c6b;
+  --copy: #c45c26;
+  --candidate: #e4f1f3;
+  --key: #ffffff;
+  --key-special: #e7ddd0;
+  --line: #d7cbb8;
+  --pad: #fffdf8;
+  --shadow: 0 1px 0 rgba(27, 58, 75, 0.08);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-top: env(safe-area-inset-top, 0px);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "PingFang HK", "Noto Sans CJK HK", "Noto Sans HK", "Microsoft JhengHei", sans-serif;
+}
+
+body {
+  padding: calc(12px + var(--safe-top)) 12px calc(16px + var(--safe-bottom));
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: 0.04em;
+}
+
+.lede {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.editor {
+  width: 100%;
+  min-height: 96px;
+  resize: vertical;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffdf8;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.15rem;
+  line-height: 1.55;
+  padding: 12px 14px;
+  box-shadow: var(--shadow);
+}
+
+.editor:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.actions, .modes, .pad-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions { flex-wrap: wrap; }
+
+.btn, .mode, .speech-btn, .key, .symbol, .candidate {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  color: var(--ink);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn, .mode {
+  flex: 1 1 auto;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--key-special);
+  padding: 8px 10px;
+  font-size: 0.98rem;
+}
+
+.btn.copy {
+  background: var(--copy);
+  color: #fff;
+}
+
+.btn.accent, .speech-btn {
+  background: var(--accent);
+  color: #fff;
+}
+
+.mode[aria-selected="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.mode:disabled {
+  opacity: 1;
+}
+
+.status, .partial {
+  margin: 0;
+  min-height: 1.3em;
+  font-size: 0.95rem;
+}
+
+.status { color: var(--muted); }
+.partial { color: var(--accent); font-weight: 600; }
+
+.panel { display: flex; flex-direction: column; gap: 8px; }
+.panel[hidden], .candidate-scroll[hidden] { display: none; }
+
+.speech-btn {
+  width: 100%;
+  min-height: 56px;
+  border-radius: 14px;
+  font-size: 1.15rem;
+}
+
+.speech-btn.listening {
+  background: var(--copy);
+}
+
+.candidate-scroll, .symbol-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-bottom: 2px;
+}
+
+.candidate-row, .symbol-row {
+  display: flex;
+  gap: 8px;
+  width: max-content;
+  padding: 2px 0 6px;
+}
+
+.candidate {
+  background: var(--candidate);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 1.15rem;
+  white-space: nowrap;
+}
+
+.candidate.first { font-size: 1.28rem; font-weight: 700; }
+
+.pad-wrap {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--pad);
+  touch-action: none;
+}
+
+.pad {
+  display: block;
+  width: 100%;
+  height: min(30vh, 200px);
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.key-row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.key {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 46px;
+  border-radius: 10px;
+  background: var(--key);
+  box-shadow: var(--shadow);
+  font-size: 1.05rem;
+}
+
+.key.special {
+  background: var(--key-special);
+  flex: 1.4 1 0;
+}
+
+.key.shift-on {
+  background: var(--accent);
+  color: #fff;
+}
+
+.symbols-block { margin-top: 2px; }
+
+.symbols-label {
+  margin: 0 0 6px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.symbol {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 12px;
+  background: var(--key);
+  box-shadow: var(--shadow);
+  font-size: 1.25rem;
+  padding: 8px 12px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (min-width: 720px) {
+  .editor { min-height: 180px; }
+  .pad { height: 320px; }
+}

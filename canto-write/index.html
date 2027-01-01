@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f1e8">
+  <title>廣東話文字</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <h1>廣東話文字</h1>
+      <p class="lede">用語音、手寫或者英文字母寫字，再複製或者分享。</p>
+    </header>
+
+    <label class="sr-only" for="editor">文稿</label>
+    <textarea id="editor" class="editor" rows="6" placeholder="喺度寫低啲字" inputmode="none" autocomplete="off" spellcheck="false"></textarea>
+
+    <div class="symbols-block">
+      <p class="symbols-label" id="symbolsLabel">常用符號</p>
+      <div id="symbolScroll" class="symbol-scroll" aria-labelledby="symbolsLabel">
+        <div id="symbolRow" class="symbol-row"></div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="copyButton" class="btn copy">複製文字</button>
+      <button type="button" id="shareButton" class="btn">分享</button>
+      <button type="button" id="deleteButton" class="btn">刪除</button>
+      <button type="button" id="clearAllButton" class="btn">清除全部</button>
+    </div>
+
+    <p id="statusText" class="status" role="status">撳「開始講廣東話」，講完之後文字會入文稿</p>
+    <p id="partialText" class="partial" aria-live="polite"></p>
+
+    <div class="modes" role="tablist" aria-label="輸入方式">
+      <button type="button" id="modeSpeech" class="mode" role="tab" aria-selected="true">語音</button>
+      <button type="button" id="modeHandwriting" class="mode" role="tab" aria-selected="false">手寫</button>
+      <button type="button" id="modeEnglish" class="mode" role="tab" aria-selected="false">英文</button>
+    </div>
+
+    <div id="candidateScroll" class="candidate-scroll" hidden>
+      <div id="candidateRow" class="candidate-row" aria-label="候選"></div>
+    </div>
+
+    <section id="speechPanel" class="panel">
+      <button type="button" id="speechButton" class="speech-btn">開始講廣東話</button>
+    </section>
+
+    <section id="handwritingPanel" class="panel" hidden>
+      <div class="pad-wrap">
+        <canvas id="handwritingPad" class="pad" aria-label="手寫板"></canvas>
+      </div>
+      <div class="pad-actions">
+        <button type="button" id="clearPadButton" class="btn">清除手寫</button>
+        <button type="button" id="recognizeButton" class="btn accent">辨識</button>
+      </div>
+    </section>
+
+    <section id="englishPanel" class="panel" hidden>
+      <div id="englishKeyboard" class="keyboard" aria-label="英文字母"></div>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
