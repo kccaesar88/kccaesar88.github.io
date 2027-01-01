@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>地點路線</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230d6b45'/><circle cx='16' cy='13' r='6' fill='white'/><path d='M16 28 L10 16 h12 z' fill='white'/></svg>" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section id="home-view" class="view">
+        <h1>地點路線</h1>
+        <p class="note" id="page-version">網頁版本 4</p>
+        <p class="lead">先用語音、手寫或者打字輸入地點。搵到地址同座標之後，先可以跳去高德地圖睇路線。</p>
+
+        <label class="field-label" for="place-input">地點</label>
+        <input
+          id="place-input"
+          class="place-input"
+          type="text"
+          inputmode="text"
+          autocomplete="off"
+          enterkeyhint="search"
+          placeholder="例如：時代廣場"
+        />
+
+        <div class="button-row">
+          <button id="voice-btn" class="btn btn-primary" type="button">語音輸入</button>
+          <button id="handwriting-btn" class="btn btn-primary" type="button">手寫輸入</button>
+        </div>
+
+        <div class="button-row search-row">
+          <button id="search-btn" class="btn btn-primary btn-search" type="button">搵呢個地點</button>
+          <button id="clear-btn" class="btn btn-clear" type="button">清除</button>
+        </div>
+
+        <p id="status" class="status" hidden></p>
+
+        <section id="handwriting-panel" class="handwriting-panel" hidden>
+          <div id="candidates" class="candidates" aria-live="polite"></div>
+          <canvas id="handwriting-pad" class="handwriting-pad" width="640" height="640"></canvas>
+          <div class="button-row">
+            <button id="undo-stroke-btn" class="btn btn-clear" type="button">刪除一筆</button>
+            <button id="clear-pad-btn" class="btn btn-clear" type="button">清除筆跡</button>
+            <button id="close-pad-btn" class="btn btn-primary" type="button">完成</button>
+          </div>
+        </section>
+
+        <p class="note">
+          地址查詢唔使你登記 API 金鑰。會先用香港 Google 地圖查詢，並優先香港結果。如果名稱寫明其他城市或國家，先會搵香港以外嘅地方。
+        </p>
+      </section>
+
+      <section id="result-view" class="view" hidden>
+        <button id="back-btn" class="back-btn" type="button">返回</button>
+        <h1>搵到嘅地方</h1>
+
+        <article class="result-card">
+          <p id="place-name" class="place-name" hidden></p>
+          <p class="meta-label">地址</p>
+          <p id="result-address" class="result-address"></p>
+          <p class="meta-label">緯度</p>
+          <p id="result-lat" class="coord"></p>
+          <p class="meta-label">經度</p>
+          <p id="result-lng" class="coord"></p>
+          <p id="result-source" class="source"></p>
+          <p class="note">
+            座標用 WGS84，同 Google 地圖睇到嘅一樣。跳去高德地圖時，目的地用上面顯示嘅緯度同經度，唔會用地點名再搜尋。高德會按官方參數轉換座標。
+          </p>
+        </article>
+
+        <section id="alternatives-section" hidden>
+          <h2>其他相近地方，撳一下就可以改揀</h2>
+          <div id="alternatives" class="alternatives"></div>
+        </section>
+
+        <div class="mode-row" role="group" aria-label="出行方式">
+          <button class="mode-btn" type="button" data-mode="walk">步行</button>
+          <button class="mode-btn" type="button" data-mode="transit">公共交通</button>
+          <button class="mode-btn is-active" type="button" data-mode="drive">自駕</button>
+        </div>
+
+        <a id="amap-link" class="btn btn-primary amap-btn" href="#">用高德地圖去呢度</a>
+
+        <p class="note">
+          地址查詢唔使你登記 API 金鑰。會先用香港 Google 地圖查詢，並優先香港結果。如果名稱寫明其他城市或國家，先會搵香港以外嘅地方。
+        </p>
+      </section>
+    </main>
+    <script src="app-v4.js"></script>
+  </body>
+</html>
