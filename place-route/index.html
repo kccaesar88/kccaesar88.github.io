@@ -11,7 +11,7 @@
     <main class="app">
       <section id="home-view" class="view">
         <h1>地點路線</h1>
-        <p class="note" id="page-version">網頁版本 5</p>
+        <p class="note" id="page-version">網頁版本 6</p>
         <p class="lead">先用語音、手寫或者打字輸入地點。搵到地址同座標之後，先可以跳去高德地圖睇路線。</p>
 
         <label class="field-label" for="place-input">地點</label>
@@ -81,13 +81,16 @@
           <button class="mode-btn is-active" type="button" data-mode="drive">自駕</button>
         </div>
 
-        <a id="amap-link" class="btn btn-primary amap-btn" href="#">用高德地圖去呢度</a>
+        <div class="maps-row">
+          <a id="amap-link" class="btn btn-primary amap-btn" href="#">用高德地圖去呢度</a>
+          <a id="google-link" class="btn btn-primary google-btn" href="#">用 Google 地圖開</a>
+        </div>
 
         <p class="note">
           地址查詢唔使你登記 API 金鑰。會先用香港 Google 地圖查詢，並優先香港結果。如果名稱寫明其他城市或國家，先會搵香港以外嘅地方。
         </p>
       </section>
     </main>
-    <script src="app-v5.js"></script>
+    <script src="app-v6.js"></script>
   </body>
 </html>

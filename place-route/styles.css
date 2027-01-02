@@ -257,9 +257,18 @@ h2 {
   color: #fff;
 }
 
-.amap-btn {
-  width: 100%;
+.maps-row {
+  display: flex;
+  gap: 12px;
   margin-top: 14px;
+}
+
+.amap-btn,
+.google-btn {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+  text-align: center;
 }
 
 button:disabled,
